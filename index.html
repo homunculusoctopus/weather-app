@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weather App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: background 0.5s ease;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      width: 300px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    input, button {
+      padding: 10px;
+      margin-top: 10px;
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background:#333;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>Weather App</h2>
+  <input type="text" id="weatherInput" placeholder="Enter weather (Rainy, Sunny...)">
+  <button onclick="changeWeather()">Check Weather</button>
+  <h3 id="result"></h3>
+</div>
+
+<script>
+  function changeWeather() {
+    const weather = document.getElementById("weatherInput").value.toLowerCase();
+    const result = document.getElementById("result");
+
+    if (weather === "rainy") {
+      document.body.style.background = "#4A90E2";
+      result.innerText = "🌧️ It's Rainy!";
+    } 
+    else if (weather === "sunny") {
+      document.body.style.background = "#FFD93D";
+      result.innerText = "☀️ It's Sunny!";
+    } 
+    else if (weather === "cloudy") {
+      document.body.style.background = "#B0BEC5";
+      result.innerText = "☁️ It's Cloudy!";
+    } 
+    else if (weather === "snowy") {
+      document.body.style.background = "#E1F5FE";
+      result.innerText = "❄️ It's Snowy!";
+    } 
+    else {
+      document.body.style.background = "#ECEFF1";
+      result.innerText = "🌈 Weather not recognized";
+    }
+  }
+</script>
+
+</body>
+</html>
+
